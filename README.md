@@ -9,6 +9,21 @@ A collection of shell utility scripts for me.
 | [`git-pr-create.sh`](#git-pr-createsh) | Create a GitHub draft pull request with a structured body |
 | [`git-switch-create.sh`](#git-switch-createsh) | Create and switch to a new Git branch with a sanitized name |
 
+### Windows
+
+`_jira.ps1`, `git-pr-create.ps1` and `git-switch-create.ps1` are PowerShell twins of the
+bash scripts (same arguments, same behaviour; Windows PowerShell 5.1+, no bash needed).
+`git-pr-create.cmd` / `git-switch-create.cmd` are thin shims, so with this folder on `PATH`
+you can call `git-pr-create` / `git-switch-create` from cmd, PowerShell and Git Bash:
+
+```powershell
+git-switch-create feature "ABC-123 My new feature"
+git-pr-create en main "Add login page" "Implements the login form" mycompany
+```
+
+Differences: `git-pr-create.ps1` passes the body to `gh` via `--body-file` (UTF-8, newlines and
+Polish characters intact), and when the branch name holds several Jira-like keys it uses the first one.
+
 ---
 
 ## `_jira.sh`
